@@ -17,7 +17,7 @@ RUN --mount=type=cache,target=/root/.m2 mvn clean package -pl cirver-app -am -Ds
 FROM eclipse-temurin:27-jre
 WORKDIR /data
 
-COPY --from=build /app/cirver-app/target/*.jar app.jar
+COPY --from=build /data/cirver-app/target/*.jar app.jar
 
 EXPOSE 8880
 ENTRYPOINT ["java", \
