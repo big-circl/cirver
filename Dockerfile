@@ -17,9 +17,10 @@ RUN --mount=type=cache,target=/root/.m2 mvn clean package -pl cirver-app -am -Ds
 FROM eclipse-temurin:27-jre
 WORKDIR /data
 
-COPY --from=build /app/cirver-appl/target/*.jar app.jar
+COPY --from=build /app/cirver-app/target/*.jar app.jar
+COPY --from=build /app/cirver-app/target/dependency dependency
 
 EXPOSE 8880
 ENTRYPOINT ["java", \
-            "--module-path /data/cirver-app/target/cirver-app-1.0-SNAPSHOT.jar:/data/cirver-app/target/dependency", \
+            "--module-path /data/app.jar:/data/dependency", \
             "--module circle.big.cirver.app/circle.big.cirver.app.Initializer"]
