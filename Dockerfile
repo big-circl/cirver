@@ -20,6 +20,6 @@ WORKDIR /data
 COPY --from=build /app/cirver-appl/target/*.jar app.jar
 
 EXPOSE 8880
-ENTRYPOINT ["java",
-            "--module-path /data/cirver-app/target/cirver-app-1.0-SNAPSHOT.jar:/data/cirver-app/target/dependency",
+ENTRYPOINT ["java", \
+            "--module-path /data/cirver-app/target/cirver-app-1.0-SNAPSHOT.jar:/data/cirver-app/target/dependency", \
             "--module circle.big.cirver.app/circle.big.cirver.app.Initializer"]
