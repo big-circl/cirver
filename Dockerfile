@@ -19,7 +19,8 @@ WORKDIR /data
 
 COPY --from=build /data/cirver-app/target/*.jar app.jar
 
+EXPOSE 8080
 EXPOSE 8880
 ENTRYPOINT ["java", \
-            "--module-path /data/app.jar", \
-            "--module circle.big.cirver.app/circle.big.cirver.app.Initializer"]
+            "--module-path", "/data/app.jar", \
+            "--module", "circle.big.cirver.app/circle.big.cirver.app.Initializer"]
