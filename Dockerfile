@@ -18,9 +18,8 @@ FROM eclipse-temurin:27-jre
 WORKDIR /data
 
 COPY --from=build /app/cirver-app/target/*.jar app.jar
-COPY --from=build /app/cirver-app/target/dependency dependency
 
 EXPOSE 8880
 ENTRYPOINT ["java", \
-            "--module-path /data/app.jar:/data/dependency", \
+            "--module-path /data/app.jar", \
             "--module circle.big.cirver.app/circle.big.cirver.app.Initializer"]
